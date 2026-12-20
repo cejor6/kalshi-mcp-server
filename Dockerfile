@@ -15,7 +15,7 @@
 # FROM lines, not `COPY --from=<image>` refs) can propose bumps. Pinned to an
 # exact release + digest: a floating `0.x` tag would let a new uv change
 # lockfile handling under an unchanged commit.
-FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # Stage 1 — install the LOCKED dependency set into a venv with uv.
 FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS build
