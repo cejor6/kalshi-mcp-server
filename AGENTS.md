@@ -284,8 +284,10 @@ This is the one write tool that deliberately does NOT follow the
 "build an `OrderIntent`, call `safety.reserve_order` before the POST, generate
 an idempotency key" contract in "How to add a new tool" —
 there is no price, count, or cash flow to check. It follows the analogous
-shape (`safety.check_combo_creation()` before the wire call,
-`safety.record_combo_creation()` after success) and pre-flights the leg set
+shape (`safety.reserve_combo_creation()` before the wire call;
+`safety.release_combo_creation()` only when it is certain nothing was
+created, never on a timeout or 5xx once the POST is in flight) and
+pre-flights the leg set
 against the collection's own `size_min`/`size_max`/`is_all_yes` rules, which
 Kalshi otherwise rejects with an opaque 400. That contract still binds every
 order-placing tool without exception.
@@ -621,8 +623,8 @@ account, NOT "drained." The tool now adds a computed `total_value` (=
 `balance` + `portfolio_value`); key funded/drained checks on `balance` (cash)
 or `total_value`, never on `portfolio_value` alone.
 
-A state-mutating tool that risks NO money still needs a gate, a
-consumable-budget check, and a record-after-success — just not this one.
+A state-mutating tool that risks NO money still needs a gate and a budget
+slot reserved before the POST — just not this one.
 `kalshi_create_combo_market` is the worked example; see the combo-creation
 note in "Safety model" for why it has its own flag and its own counter
 rather than reusing the order contract. Adding a second such tool means
