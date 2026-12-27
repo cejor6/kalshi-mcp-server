@@ -18,7 +18,7 @@
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # Stage 1 — install the LOCKED dependency set into a venv with uv.
-FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS build
+FROM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS build
 
 # UV_PYTHON_DOWNLOADS=never: use the base image's interpreter, never a
 # uv-managed download (the runtime stage wouldn't have it).
@@ -70,7 +70,7 @@ COPY src ./src
 RUN uv sync --locked --no-dev --extra oauth --no-editable --no-cache
 
 # Stage 2 — slim runtime image.
-FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS runtime
+FROM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS runtime
 
 # MCP Registry ownership verification: the registry confirms this image
 # belongs to the io.github.cejor6/* namespace by reading this annotation.
